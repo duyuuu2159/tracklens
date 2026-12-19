@@ -1,0 +1,4 @@
+﻿track,label,start_frame,end_frame,duration_frames,sample_rate,start_seconds,end_seconds
+1,"Lanterns",0,240000,240000,24000,0.000000000,10.000000000
+2,"Passing feet",240000,480000,240000,24000,10.000000000,20.000000000
+3,"Last bus",480000,600000,120000,24000,20.000000000,25.000000000

@@ -1,0 +1,18 @@
+{
+  "format": "tracklens/1",
+  "audio": "1/2/16/24000/600000/18459794",
+  "tracks": [
+    {
+      "frame": 0,
+      "label": "Lanterns"
+    },
+    {
+      "frame": 240000,
+      "label": "Passing feet"
+    },
+    {
+      "frame": 480000,
+      "label": "Last bus"
+    }
+  ]
+}

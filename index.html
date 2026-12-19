@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>TrackLens · WAV 分段工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23121519'/%3E%3Cpath stroke='%23ffa369' stroke-width='4' stroke-linecap='round' d='M7 17v6M13 11v18M20 5v30M27 13v14M33 17v6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="src/wave.js"></script>
+  <script defer src="src/demo.js"></script>
+  <script defer src="src/player.js"></script>
+  <script defer src="src/plot.js"></script>
+  <script defer src="src/studio.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true">
+          <path d="M3 15v6M9 10v16M16 3v30M23 11v14M29 15v6" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span>TrackLens</span>
+      </div>
+      <nav>
+        <button id="help" class="muted" data-icon="help" data-text="help"></button>
+        <button id="lang">EN</button>
+        <div class="divider"></div>
+        <button id="open" class="outline" data-icon="open" data-text="open"></button>
+        <button id="export" class="primary" data-icon="download" data-text="export"></button>
+      </nav>
+    </div>
+    <input id="audioFile" type="file" accept=".wav,.wave,audio/wav,audio/x-wav" hidden>
+    <input id="projectFile" type="file" accept=".json,application/json" hidden>
+  </header>
+  <main class="wrap">
+    <section class="summary">
+      <div class="title">
+        <h1 id="filename">Night Market.wav</h1>
+        <p id="meta"></p>
+      </div>
+      <div class="editing">
+        <button id="undo" data-icon="undo"></button>
+        <button id="redo" data-icon="redo"></button>
+        <div class="divider"></div>
+        <button id="minus" data-icon="minus"></button>
+        <button id="zoom">1×</button>
+        <button id="plus" data-icon="plus"></button>
+        <button id="fit" data-icon="fit"></button>
+      </div>
+    </section>
+    <section class="panel stage">
+      <div class="transport">
+        <div class="keys">
+          <button id="home" data-icon="home"></button>
+          <button id="play" data-icon="play"></button>
+          <button id="stop" data-icon="stop"></button>
+        </div>
+        <div class="clock">
+          <button id="time">00:00.000</button>
+          <span id="duration">/ 00:25.000</span>
+        </div>
+        <button id="selection" class="muted"><span data-text="selection"></span><span id="span"></span></button>
+        <button id="add" class="accent" data-icon="split" data-text="add"></button>
+      </div>
+      <div class="wave">
+        <canvas id="peaks" aria-hidden="true"></canvas>
+        <canvas id="surface" tabindex="0" role="slider" aria-valuemin="0"></canvas>
+      </div>
+      <div class="strip">
+        <canvas id="overview" aria-hidden="true"></canvas>
+      </div>
+    </section>
+    <div class="lower">
+      <section class="panel markers">
+        <div class="caption">
+          <h2><span data-text="tracks"></span><small id="count"></small></h2>
+          <div class="tools">
+            <button id="restore" class="muted" data-icon="folder" data-text="restore"></button>
+            <button id="save" class="muted" data-icon="save" data-text="save"></button>
+          </div>
+        </div>
+        <div class="head row" aria-hidden="true">
+          <span>#</span><span data-text="label"></span><span data-text="start"></span>
+          <span data-text="length"></span><span data-text="actions"></span>
+        </div>
+        <div id="rows"></div>
+      </section>
+      <section class="panel silence">
+        <div class="caption">
+          <h2 data-text="silence"></h2>
+          <button id="inspect" class="accentText"></button>
+        </div>
+        <div class="range">
+          <label for="threshold"><span data-text="threshold"></span><output id="db" for="threshold"></output></label>
+          <input type="range" min="-72" max="-12" step="1" value="-36" id="threshold">
+        </div>
+        <div class="range">
+          <label for="quiet"><span data-text="quiet"></span><output id="seconds" for="quiet"></output></label>
+          <input type="range" min=".10" max="2.00" step=".05" value=".50" id="quiet">
+        </div>
+        <button id="apply" class="accent"></button>
+      </section>
+    </div>
+    <footer>
+      <p data-text="hint"></p>
+      <button id="demo" data-icon="reset" data-text="demo"></button>
+    </footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="heading"><h2 id="modalTitle"></h2><button id="close" data-icon="close"></button></div>
+    <div id="contents"></div>
+  </dialog>
+  <div id="drop" hidden><div data-text="drop"></div></div>
+  <div role="status" id="notice" hidden></div>
+  <noscript>TrackLens uses local JavaScript. 请启用 JavaScript 后打开本文件。</noscript>
+</body>
+</html>

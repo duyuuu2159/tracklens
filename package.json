@@ -1,0 +1,17 @@
+{
+  "name": "tracklens",
+  "version": "1.0.0",
+  "description": "Offline WAV source editor: waveform, quiet-gap proposals, frame-exact splits and label interchange.",
+  "license": "MIT",
+  "main": "src/wave.js",
+  "bin": {"tracklens": "tools/render.cjs"},
+  "files": ["src/", "tools/", "index.html", "README.zh-CN.md", "docs/", "examples/", "tests/"],
+  "keywords": ["wav", "waveform", "podcast", "cue", "pcm", "audio-editor", "offline"],
+  "scripts": {
+    "test": "node --test tests/wave.test.cjs",
+    "portable": "node tools/inline.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "test:stress": "node tests/stress.cjs"
+  },
+  "engines": {"node": ">=20"}
+}
