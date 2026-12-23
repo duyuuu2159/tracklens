@@ -8,6 +8,13 @@ Without --zip prints a JSON report only. Without --auto quiet gaps are previewed
 not applied. --auto -36 0.50 adds internal quiet midpoints to existing markers.
 --markers must match the input's audio fingerprint. --zip creates a new file.
 Exit: 0 success, 2 invalid input, options, or I/O error.`;
+const usageZh=`TrackLens · WAV 离线分析与分段
+用法：tracklens input.wav [--markers saved.json] [--auto DB MIN_SECONDS] [--zip new.zip]
+
+默认只输出 JSON 分析报告。省略 --auto 时仅预览静音候选，不会应用切点。
+--auto -36 0.50 会把录音中段的静音切点追加到现有标记。
+--markers 必须对应同一份录音；--zip 会新建压缩包，拒绝覆盖已有文件。
+退出码：0 成功；2 输入、选项或读写错误。`;
 function ensure(test,message){if(!test)throw Error(message)}
 function readFile(name,limit){
   const info=fs.statSync(name);
@@ -40,6 +47,7 @@ function options(argv){
 }
 function render(argv,log=console){
   if(argv.length===1&&["--help","-h"].includes(argv[0])){log.log(usage);return 0}
+  if(argv.length===1&&argv[0]==="--help-zh"){log.log(usageZh);return 0}
   try{
     const opt=options(argv);
     const w=T.parse(readFile(opt.source,T.limits.bytes)),index=T.analyze(w);

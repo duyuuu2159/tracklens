@@ -6,6 +6,8 @@
 
 ![TrackLens showing Night Market, an orange five-second selection, three segments, and two quiet-gap suggestions](docs/desktop-en.png)
 
+**Language links.** Open `tracklens.html?lang=zh-CN` or append `?lang=en` to the editor URL to choose the initial UI language. Without a recognised value the usual default applies. The language switch stays available.
+
 ## Try it in a minute
 
 Open [index.html](index.html) **from an extracted source folder** in a recent browser. Keep the `src` folder beside it. The standalone `tracklens.html` release needs nothing beside it. No server, npm install, account or network is required for either version. Press **EN** at the top to switch languages.
@@ -56,7 +58,7 @@ npm test
 npm run portable
 ```
 
-The CLI emits a JSON report. With no markers, the demo reports 600,000 frames, four proposals and one uncut segment. `--auto DB MIN_SECONDS` adds proposals to existing cuts; without it, nothing is accepted automatically. `--zip` writes a **new** file only. Exit 0 means success, 2 means invalid input, options or an I/O failure. After installing the local npm archive, its `tracklens` executable accepts the same arguments.
+The CLI emits a JSON report. Run `node tools/render.cjs --help-zh` for Chinese help (`--help` is English). With no markers, the demo reports 600,000 frames, four proposals and one uncut segment. `--auto DB MIN_SECONDS` adds proposals to existing cuts; without it, nothing is accepted automatically. `--zip` writes a **new** file only. Exit 0 means success, 2 means invalid input, options or an I/O failure. After installing the local npm archive, its `tracklens` executable accepts the same arguments.
 
 `npm run portable` creates `tracklens.html` once. To build to a different unused path run `node tools/inline.cjs preview.html`. The Node API exposes the same engine used by the browser:
 

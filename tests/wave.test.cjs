@@ -384,6 +384,8 @@ test("CLI validates every option before creating a ZIP",t=>{
     a.equal(fs.existsSync(j.out),false);
   }
   a.equal(j.run(),2);a.equal(j.run("--help"),0);
+  a.equal(j.run("--help-zh"),0);a.match(j.logs.at(-1),/WAV 离线分析与分段/);
+  a.match(j.logs.at(-1),/--markers/);a.match(j.logs.at(-1),/退出码：0 成功/);
 });
 test("CLI blocks a mismatched sidecar with an otherwise valid project",t=>{
   const j=fixture(t);

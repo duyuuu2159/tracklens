@@ -74,7 +74,11 @@
     folder:"M3 19V5h7l3 3h8v11ZM3 11h18",save:"M4 4h13l3 3v13H4ZM8 4v5h7V4M8 20v-6h8v6",
     reset:"M4 10a8 8 0 1 1 1 6M4 4v6h6",close:"M6 6l12 12M6 18 18 6"
   };
-  let s=null,lang=0,busy=false,toastTimer,opening=0;
+  const linkedLocale = new URLSearchParams(location.search).get("lang")?.toLowerCase();
+  const linkedLanguage = ["zh", "zh-cn", "zh-hans"].includes(linkedLocale) ? "zh"
+    : linkedLocale === "en" ? "en" : null;
+  let lang=linkedLanguage==="en"?1:0;
+  let s=null,busy=false,toastTimer,opening=0;
   const t=k=>words[k][lang];
   function icon(key){
     const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
