@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/tracklens). This repository preserves the original versions and history.
+
 # TrackLens
 
 [简体中文](README.zh-CN.md) · [File formats & editing model](docs/model.md) · [Mobile](docs/mobile.png) · [Export panel](docs/export.png)

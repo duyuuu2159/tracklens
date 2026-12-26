@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/duyu-offline/blob/main/apps/tracklens/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # TrackLens · WAV 分段工作台
 
 [English](README.md) · [格式和算法](docs/model.md) · [窄屏界面](docs/mobile.png) · [导出面板](docs/export.png)
